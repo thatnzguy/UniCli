@@ -76,7 +76,7 @@ namespace UniCli.Server.Editor.Handlers
 
                     results.Add(new GameObjectResult
                     {
-                        instanceId = go.GetInstanceID(),
+                        instanceId = go.GetEntityId().ToInstanceId(),
                         name = go.name,
                         path = path,
                         isActive = go.activeSelf,

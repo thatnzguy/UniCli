@@ -73,7 +73,7 @@ namespace UniCli.Server.Editor.Handlers
 
             return new ValueTask<CreateGameObjectResponse>(new CreateGameObjectResponse
             {
-                instanceId = go.GetInstanceID(),
+                instanceId = go.GetEntityId().ToInstanceId(),
                 name = go.name,
                 path = path,
                 isActive = go.activeSelf,

@@ -61,7 +61,7 @@ namespace UniCli.Server.Editor.Handlers
 
             return new ValueTask<PrefabInstantiateResponse>(new PrefabInstantiateResponse
             {
-                instanceId = instance.GetInstanceID(),
+                instanceId = instance.GetEntityId().ToInstanceId(),
                 name = instance.name,
                 assetPath = request.assetPath
             });
