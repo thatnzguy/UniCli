@@ -196,6 +196,14 @@ public static class {className}
         {
             var normalizedRelativePath = NormalizePath(relativePath).TrimStart('/');
 
+            // Unity 6000.5 moved the managed BCL under Resources/Scripting/; earlier versions kept
+            // it directly under the editor contents path. Accept either layout, otherwise the
+            // Facade/shim assemblies below are passed as explicit references and collide with the
+            // ones UseEngineModules adds (CS1703).
+            const string scriptingPrefix = "Resources/Scripting/";
+            if (normalizedRelativePath.StartsWith(scriptingPrefix, StringComparison.OrdinalIgnoreCase))
+                normalizedRelativePath = normalizedRelativePath.Substring(scriptingPrefix.Length);
+
             return normalizedRelativePath.StartsWith("MonoBleedingEdge/lib/mono/", StringComparison.OrdinalIgnoreCase)
                 || normalizedRelativePath.StartsWith("NetStandard/ref/", StringComparison.OrdinalIgnoreCase)
                 || normalizedRelativePath.StartsWith("NetStandard/compat/", StringComparison.OrdinalIgnoreCase)

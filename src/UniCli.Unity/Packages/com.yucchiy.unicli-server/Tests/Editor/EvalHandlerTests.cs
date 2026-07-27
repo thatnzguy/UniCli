@@ -11,6 +11,10 @@ namespace UniCli.Server.Editor.Tests
         [TestCase("NetStandard/ref/2.1.0/System.Runtime.dll")]
         [TestCase(@"NetStandard\compat\2.1.0\shims\netstandard\System.Threading.dll")]
         [TestCase("UnityReferenceAssemblies/SomeAssembly.dll")]
+        // Unity 6000.5 relocated the managed BCL under Resources/Scripting/.
+        [TestCase("Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.dll")]
+        [TestCase(@"Resources\Scripting\NetStandard\compat\2.1.0\shims\netstandard\System.Threading.dll")]
+        [TestCase("Resources/Scripting/NetStandard/ref/2.1.0/System.Runtime.dll")]
         public void IsImplicitUnityReferenceRelativePath_ImplicitReference_ReturnsTrue(string relativePath)
         {
             Assert.That(EvalHandler.IsImplicitUnityReferenceRelativePath(relativePath), Is.True);
@@ -28,6 +32,15 @@ namespace UniCli.Server.Editor.Tests
         {
             const string unityContentsPath = "/Applications/Unity/Hub/Editor/6000.2.13f1/Unity.app/Contents";
             const string assemblyPath = "/Applications/Unity/Hub/Editor/6000.2.13f1/Unity.app/Contents/NetStandard/compat/2.1.0/shims/netstandard/System.Threading.dll";
+
+            Assert.That(EvalHandler.IsImplicitUnityReference(assemblyPath, unityContentsPath), Is.True);
+        }
+
+        [Test]
+        public void IsImplicitUnityReference_Unity6000_5ScriptingPath_ReturnsTrue()
+        {
+            const string unityContentsPath = "/Applications/Unity/Hub/Editor/6000.5.2f1/Unity.app/Contents";
+            const string assemblyPath = "/Applications/Unity/Hub/Editor/6000.5.2f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos/Facades/System.Threading.dll";
 
             Assert.That(EvalHandler.IsImplicitUnityReference(assemblyPath, unityContentsPath), Is.True);
         }
